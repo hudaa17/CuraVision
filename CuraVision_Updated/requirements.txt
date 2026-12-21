@@ -1,0 +1,29 @@
+# Cura Vision dependencies — target interpreter: Python 3.11 (64-bit)
+#   Windows : py -3.11 -m venv venv
+#   macOS/Linux: python3.11 -m venv venv
+# Python 3.10 and 3.12 should also work; 3.13+ is NOT supported (PyTorch 2.2.2 has no 3.13 wheels).
+# Install with a stable connection (TensorFlow and PyTorch are large):
+#   python -m pip install --upgrade pip
+#   python -m pip install -r requirements.txt --default-timeout=600 --retries=15
+
+streamlit>=1.32,<2
+plotly>=5.18
+pillow>=10.0
+pandas>=2.0
+# pyarrow 18+ requires NumPy 2; keep it on a NumPy-1.x-compatible release.
+pyarrow>=14,<18
+# NumPy must stay on 1.x: PyTorch 2.2.2 was built against NumPy 1.x (TensorFlow 2.20 accepts >=1.26).
+numpy>=1.26,<2.0
+reportlab>=4.0
+matplotlib>=3.7
+
+# Severity model (final_model.keras was saved with Keras 3.15.1; an older Keras may fail to load it).
+tensorflow==2.20.0
+keras>=3.15.1,<4
+
+# CPU-only PyTorch + Transformers for the experimental CLIP first-stage image filter.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu; sys_platform != "darwin"
+torch==2.2.2; sys_platform == "darwin"
+transformers==4.44.2
+safetensors>=0.4.3
